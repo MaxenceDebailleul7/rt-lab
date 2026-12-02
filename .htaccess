@@ -1,0 +1,10 @@
+# R&T Lab - une seule adresse : https://maxencedebailleul.fr
+RewriteEngine On
+
+# 1) www.maxencedebailleul.fr (http ou https) -> https://maxencedebailleul.fr
+RewriteCond %{HTTP_HOST} ^www\.maxencedebailleul\.fr$ [NC]
+RewriteRule ^(.*)$ https://maxencedebailleul.fr/$1 [R=301,L]
+
+# 2) http -> https
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://maxencedebailleul.fr/$1 [R=301,L]

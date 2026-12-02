@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R&amp;T Lab — outils réseaux &amp; télécoms pour le BUT R&amp;T</title>
+  <meta name="description" content="R&amp;T Lab : boîte à outils gratuite pour le BUT Réseaux &amp; Télécommunications. Éditeur de topologie réseau, calculateur IPv4 et VLSM, outils IPv6, générateur de configuration Cisco, calculs télécoms et mémos.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lab.maxencedebailleul.fr/">
+  <meta name="theme-color" content="#0e7c86">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="R&amp;T Lab">
+  <meta property="og:title" content="R&amp;T Lab — outils réseaux &amp; télécoms pour le BUT R&amp;T">
+  <meta property="og:description" content="Topologie réseau, calculateurs IPv4 / VLSM / IPv6, générateur Cisco, calculs télécoms et mémos, gratuits et dans le navigateur.">
+  <meta property="og:url" content="https://lab.maxencedebailleul.fr/">
+  <meta property="og:locale" content="fr_FR">
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "R&T Lab",
+      "alternateName": ["RT Lab", "R&T Lab BUT"],
+      "url": "https://lab.maxencedebailleul.fr/",
+      "inLanguage": "fr"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "R&T Lab",
+      "url": "https://lab.maxencedebailleul.fr/",
+      "description": "Boîte à outils gratuite pour le BUT Réseaux & Télécommunications : éditeur de topologie réseau, calculateurs IPv4, VLSM et IPv6, générateur de configuration Cisco, calculs télécoms et mémos.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Navigateur web",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+    }
+  ]
+  </script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=1.0.7">
+  <script>
+    try { var t = JSON.parse(localStorage.getItem('rt.theme')); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.3 15.8M13.2 7.2l4.5 8.6M7.5 18h9"/></svg>
+        </span>
+        <span>R&amp;T Lab</span>
+      </a>
+      <nav id="nav"></nav>
+      <div class="sidebar-foot">
+        <span>Données stockées dans ce navigateur</span>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Changer de thème" title="Thème clair / sombre"></button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu"></button>
+        <span class="topbar-title" id="topbarTitle">R&amp;T Lab</span>
+      </header>
+      <main id="view" class="view" tabindex="-1">
+        <noscript>
+          <h1>R&amp;T Lab — outils réseaux &amp; télécoms pour le BUT R&amp;T</h1>
+          <p>R&amp;T Lab est une boîte à outils gratuite pour les étudiants en BUT Réseaux &amp; Télécommunications :</p>
+          <ul>
+            <li>éditeur de topologie réseau avec plan d'adressage, vérification et génération des configurations Cisco ;</li>
+            <li>générateur de configuration Cisco IOS (VLAN, SSH, DHCP, OSPF, RIP, NAT, ACL) ;</li>
+            <li>calculateur IPv4, plan d'adressage VLSM et outils IPv6 ;</li>
+            <li>calculs télécoms : dBm, bilan de liaison, Fresnel, Shannon, Nyquist, budget optique ;</li>
+            <li>conversions, mémo des ports et commandes réseau, carnet de TP.</li>
+          </ul>
+          <p>Active JavaScript dans ton navigateur pour utiliser les outils.</p>
+        </noscript>
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/core.js?v=1.0.7"></script>
+  <script src="assets/js/lib/ip.js?v=1.0.7"></script>
+  <script src="assets/js/modules/home.js?v=1.0.7"></script>
+  <script src="assets/js/modules/topology.js?v=1.0.7"></script>
+  <script src="assets/js/modules/cisco.js?v=1.0.7"></script>
+  <script src="assets/js/modules/ipv4.js?v=1.0.7"></script>
+  <script src="assets/js/modules/vlsm.js?v=1.0.7"></script>
+  <script src="assets/js/modules/ipv6.js?v=1.0.7"></script>
+  <script src="assets/js/modules/telecom.js?v=1.0.7"></script>
+  <script src="assets/js/modules/convert.js?v=1.0.7"></script>
+  <script src="assets/js/modules/memo.js?v=1.0.7"></script>
+  <script src="assets/js/modules/notes.js?v=1.0.7"></script>
+  <script src="assets/js/app.js?v=1.0.7"></script>
+</body>
+</html>
