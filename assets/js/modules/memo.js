@@ -243,7 +243,7 @@
   RT.register({
     id: 'memo', path: 'memo', group: 'Ressources', title: 'Mémo', icon: 'book',
     short: 'Ports, modèle OSI, commandes Cisco / Linux / Windows, adresses spéciales, Wi-Fi, câblage RJ45 et fibre.',
-    render(el) {
+    render(el, params) {
       let tab = RT.store.get('memo.tab', 'ports');
       el.innerHTML = `
         <div class="page-head"><h1>Mémo réseaux &amp; télécoms</h1><p>Clique sur une commande pour la copier. La recherche porte sur tous les onglets.</p></div>
@@ -278,6 +278,7 @@
         tab = b.dataset.tab; RT.store.set('memo.tab', tab); q.value = ''; render();
       });
       q.addEventListener('input', render);
+      if (params && params.get('q')) q.value = params.get('q');
       render();
     },
   });

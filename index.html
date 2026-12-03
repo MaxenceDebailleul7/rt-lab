@@ -6,6 +6,7 @@
   <title>R&amp;T Lab — outils réseaux &amp; télécoms pour le BUT R&amp;T</title>
   <meta name="description" content="R&amp;T Lab : boîte à outils gratuite pour le BUT Réseaux &amp; Télécommunications. Éditeur de topologie réseau, calculateur IPv4 et VLSM, outils IPv6, générateur de configuration Cisco, calculs télécoms et mémos.">
   <meta name="robots" content="index, follow">
+  <meta name="author" content="Maxence Debailleul">
   <link rel="canonical" href="https://lab.maxencedebailleul.fr/">
   <meta name="theme-color" content="#0e7c86">
   <meta property="og:type" content="website">
@@ -33,13 +34,14 @@
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Navigateur web",
       "inLanguage": "fr",
+      "creator": [{ "@type": "Person", "name": "Leo Wouters", "description": "Idée originale" }, { "@type": "Person", "name": "Maxence Debailleul" }],
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
     }
   ]
   </script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=1.0.7">
+  <link rel="stylesheet" href="assets/css/style.css?v=1.1.0">
   <script>
     try { var t = JSON.parse(localStorage.getItem('rt.theme')); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
   </script>
@@ -53,6 +55,7 @@
         </span>
         <span>R&amp;T Lab</span>
       </a>
+      <button class="search-btn" id="searchBtn" type="button" aria-label="Recherche rapide" title="Recherche rapide (Ctrl+K)"></button>
       <nav id="nav"></nav>
       <div class="sidebar-foot">
         <span>Données stockées dans ce navigateur</span>
@@ -74,7 +77,8 @@
             <li>générateur de configuration Cisco IOS (VLAN, SSH, DHCP, OSPF, RIP, NAT, ACL) ;</li>
             <li>calculateur IPv4, plan d'adressage VLSM et outils IPv6 ;</li>
             <li>calculs télécoms : dBm, bilan de liaison, Fresnel, Shannon, Nyquist, budget optique ;</li>
-            <li>conversions, mémo des ports et commandes réseau, carnet de TP.</li>
+            <li>conversions, mémo des ports et commandes réseau, carnet de TP ;</li>
+            <li>entraînement aux calculs de sous-réseaux avec correction détaillée.</li>
           </ul>
           <p>Active JavaScript dans ton navigateur pour utiliser les outils.</p>
         </noscript>
@@ -83,18 +87,20 @@
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/core.js?v=1.0.7"></script>
-  <script src="assets/js/lib/ip.js?v=1.0.7"></script>
-  <script src="assets/js/modules/home.js?v=1.0.7"></script>
-  <script src="assets/js/modules/topology.js?v=1.0.7"></script>
-  <script src="assets/js/modules/cisco.js?v=1.0.7"></script>
-  <script src="assets/js/modules/ipv4.js?v=1.0.7"></script>
-  <script src="assets/js/modules/vlsm.js?v=1.0.7"></script>
-  <script src="assets/js/modules/ipv6.js?v=1.0.7"></script>
-  <script src="assets/js/modules/telecom.js?v=1.0.7"></script>
-  <script src="assets/js/modules/convert.js?v=1.0.7"></script>
-  <script src="assets/js/modules/memo.js?v=1.0.7"></script>
-  <script src="assets/js/modules/notes.js?v=1.0.7"></script>
-  <script src="assets/js/app.js?v=1.0.7"></script>
+  <script src="assets/js/core.js?v=1.1.0"></script>
+  <script src="assets/js/lib/ip.js?v=1.1.0"></script>
+  <script src="assets/js/modules/home.js?v=1.1.0"></script>
+  <script src="assets/js/modules/topology.js?v=1.1.0"></script>
+  <script src="assets/js/modules/cisco.js?v=1.1.0"></script>
+  <script src="assets/js/modules/ipv4.js?v=1.1.0"></script>
+  <script src="assets/js/modules/vlsm.js?v=1.1.0"></script>
+  <script src="assets/js/modules/ipv6.js?v=1.1.0"></script>
+  <script src="assets/js/modules/telecom.js?v=1.1.0"></script>
+  <script src="assets/js/modules/convert.js?v=1.1.0"></script>
+  <script src="assets/js/modules/memo.js?v=1.1.0"></script>
+  <script src="assets/js/modules/notes.js?v=1.1.0"></script>
+  <script src="assets/js/modules/quiz.js?v=1.1.0"></script>
+  <script src="assets/js/modules/about.js?v=1.1.0"></script>
+  <script src="assets/js/app.js?v=1.1.0"></script>
 </body>
 </html>

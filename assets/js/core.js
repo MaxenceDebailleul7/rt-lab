@@ -151,6 +151,13 @@
     dup: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h10"/>',
     eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     wand: '<path d="m15 4 5 5M4 20 15.5 8.5M14 3v2M19 8h2M17.5 4.5 19 3M9 5h.01M19 15h.01"/>',
+    heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+    target: '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/>',
+    bulb: '<path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.2V17h6v-.7c0-.8.4-1.6 1-2.2a6.5 6.5 0 0 0-4-11.6z"/>',
+    code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+    keyboard: '<rect x="2" y="5.5" width="20" height="13" rx="2"/><path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M6 13h.01M18 13h.01M9 15h6"/>',
+    clock: '<circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/>',
+    refresh: '<path d="M20.5 12a8.5 8.5 0 0 1-15 5.5M3.5 12a8.5 8.5 0 0 1 15-5.5"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/>',
   };
   RT.icon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name] || ''}</svg>`;
 
@@ -236,6 +243,69 @@
       const s = String(c == null ? '' : c);
       return /[";\n,]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     }).join(sep)).join('\r\n');
+  };
+
+  /* ---------- Sauvegarde complète des données (toutes les clés rt.*) ---------- */
+  RT.backup = {
+    collect() {
+      const data = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf('rt.') === 0) data[k] = localStorage.getItem(k);
+        }
+      } catch (e) { /* stockage indisponible */ }
+      return data;
+    },
+    size() {
+      const d = RT.backup.collect();
+      return { keys: Object.keys(d).length, bytes: Object.keys(d).reduce((n, k) => n + k.length + (d[k] || '').length, 0) * 2 };
+    },
+    exportFile() {
+      const payload = { app: 'rt-lab', format: 1, date: new Date().toISOString(), data: RT.backup.collect() };
+      const d = new Date();
+      const stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      RT.download('rt-lab-sauvegarde-' + stamp + '.json', JSON.stringify(payload, null, 1), 'application/json');
+      RT.toast('Sauvegarde téléchargée');
+    },
+    importFile() {
+      RT.pickFile('.json,application/json', (text) => {
+        let obj;
+        try { obj = JSON.parse(text); } catch (e) { RT.toast('Fichier JSON illisible', 'err'); return; }
+        if (!obj || obj.app !== 'rt-lab' || !obj.data || typeof obj.data !== 'object') {
+          RT.toast('Ce fichier n\'est pas une sauvegarde R&T Lab', 'err'); return;
+        }
+        const keys = Object.keys(obj.data).filter((k) => k.indexOf('rt.') === 0 && typeof obj.data[k] === 'string');
+        const when = obj.date ? new Date(obj.date).toLocaleString('fr-FR') : 'date inconnue';
+        const m = RT.modal({
+          title: 'Restaurer une sauvegarde',
+          body: `<p style="margin-top:0">Sauvegarde du <b>${RT.esc(when)}</b> : ${keys.length} élément(s).</p>
+            <div class="callout warn">${RT.icon('alert')}<div>Les données actuelles de ce navigateur (topologies, notes, saisies) seront <b>remplacées</b>.</div></div>`,
+          foot: '<button class="btn" type="button" data-close2>Annuler</button><button class="btn primary" type="button" data-ok>Restaurer</button>',
+        });
+        m.el.querySelector('[data-close2]').addEventListener('click', m.close);
+        m.el.querySelector('[data-ok]').addEventListener('click', () => {
+          try {
+            Object.keys(RT.backup.collect()).forEach((k) => localStorage.removeItem(k));
+            keys.forEach((k) => localStorage.setItem(k, obj.data[k]));
+          } catch (e) { RT.toast('Restauration impossible (stockage plein ?)', 'err'); return; }
+          location.reload();
+        });
+      });
+    },
+    wipe() {
+      const m = RT.modal({
+        title: 'Effacer toutes mes données',
+        body: `<div class="callout err">${RT.icon('alert')}<div>Toutes tes topologies, notes, scores et saisies enregistrés dans ce navigateur seront <b>définitivement supprimés</b>. Pense à télécharger une sauvegarde avant.</div></div>`,
+        foot: '<button class="btn" type="button" data-close2>Annuler</button><button class="btn danger" type="button" data-ok>Tout effacer</button>',
+      });
+      m.el.querySelector('[data-close2]').addEventListener('click', m.close);
+      m.el.querySelector('[data-ok]').addEventListener('click', () => {
+        Object.keys(RT.backup.collect()).forEach((k) => { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } });
+        location.hash = '#/';
+        location.reload();
+      });
+    },
   };
 
   RT.isTyping = (e) => {

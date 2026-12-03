@@ -9,6 +9,8 @@
       const V4 = RT.ip.v4;
       const tools = RT.modules.filter((m) => m.path);
       const current = (RT.store.get('topo.projects', {}) || {})[RT.store.get('topo.currentId', '')];
+      const recent = (RT.store.get('recent', []) || []).map((id) => RT.modules.find((m) => m.id === id)).filter((m) => m && m.path).slice(0, 4);
+      const quiz = RT.store.get('quiz', null);
       const resume = current && current.nodes && current.nodes.length
         ? `<a class="btn sm" href="#/topologie">${RT.icon('topo')} Reprendre « ${RT.esc(current.name)} »</a>` : '';
 
@@ -32,6 +34,9 @@
             <div class="quick-res" id="quickRes"></div>
           </form>
         </section>
+        ${recent.length ? `<h2 class="section-title">Récemment utilisés</h2>
+        <div class="recent-row">${recent.map((m) => `<a class="recent-chip" href="#/${m.path}">${RT.icon(m.icon)}<span>${RT.esc(m.title)}</span></a>`).join('')}
+          <button class="recent-chip ghost" type="button" id="homeSearch">${RT.icon('search')}<span>Rechercher un outil</span><kbd>Ctrl K</kbd></button></div>` : ''}
         <h2 class="section-title">Outils</h2>
         <div class="tool-grid">
           ${tools.map((m) => `
@@ -41,7 +46,15 @@
               <p>${RT.esc(m.short || '')}</p>
             </a>`).join('')}
         </div>
-        <div class="callout">${RT.icon('info')}<div>Tes topologies et tes notes sont enregistrées <b>dans ce navigateur</b> (stockage local). Pense à les exporter en JSON pour les sauvegarder ou les passer sur un autre ordinateur.</div></div>`;
+        <a class="train-banner" href="#/entrainement">
+          <span class="ti">${RT.icon('target')}</span>
+          <div><b>Prépare tes contrôles d'adressage</b><span>${quiz && quiz.total ? `Meilleure série : ${quiz.best} · ${RT.num(quiz.good / quiz.total * 100, 0)} % de réussite sur ${quiz.total} questions` : 'Exercices aléatoires de sous-réseaux, masques, binaire et ports, corrigés pas à pas.'}</span></div>
+          <span class="btn sm primary">S'entraîner ${RT.icon('arrowR')}</span>
+        </a>
+        <div class="callout">${RT.icon('info')}<div>Tes topologies et tes notes sont enregistrées <b>dans ce navigateur</b> (stockage local). Pense à <a href="#/a-propos">télécharger une sauvegarde complète</a> pour ne rien perdre ou changer d'ordinateur.</div></div>
+        <p class="home-credit"><a href="#/a-propos">Crédits</a></p>`;
+      const hs = RT.$('#homeSearch', el);
+      if (hs) hs.addEventListener('click', () => RT.openPalette && RT.openPalette());
 
       const q = RT.$('#q', el), res = RT.$('#quickRes', el);
       function run() {

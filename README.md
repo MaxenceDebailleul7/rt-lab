@@ -13,8 +13,17 @@ Site statique (HTML/CSS/JavaScript, sans dépendance ni serveur applicatif) pens
 | **Conversions** | Bases (bin/hex/oct/déc), formats d'adresse IPv4, masques et wildcards, MAC, unités de données et temps de transfert. |
 | **Mémo** | Ports, protocoles IP, OSI/TCP-IP, commandes Cisco/Linux/Windows, adresses spéciales, distances administratives, Wi-Fi, RJ45, fibres. |
 | **Carnet de TP** | Notes avec trame de compte rendu de TP, export/import JSON. |
+| **Entraînement** | Exercices aléatoires corrigés pas à pas (adresse réseau, broadcast, plages, nombre d'hôtes, masques, préfixe selon besoin, même réseau, binaire, ports), 3 niveaux, score et meilleure série enregistrés. |
+| **À propos & crédits** | Crédits, sauvegarde / restauration complète de toutes les données, raccourcis clavier. |
 
-Les données (topologies, notes, saisies) restent **dans le navigateur de l'utilisateur** (`localStorage`) : rien n'est envoyé à un serveur. Pense à exporter régulièrement tes topologies et notes en JSON.
+Sur tout le site : **recherche rapide** avec <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> (ou <kbd>/</kbd>) pour ouvrir un outil, lancer une action ou calculer directement une adresse IP ; les **outils récemment utilisés** apparaissent sur l'accueil.
+
+Les données (topologies, notes, saisies, scores) restent **dans le navigateur de l'utilisateur** (`localStorage`) : rien n'est envoyé à un serveur. La page *À propos & crédits* permet de télécharger une sauvegarde complète en un clic.
+
+## Crédits
+
+- **Leo Wouters** : idée originale et concept du site.
+- **Maxence Debailleul** : conception, développement et hébergement.
 
 ---
 
@@ -115,7 +124,7 @@ DNS chez ton registrar : enregistrement **A** (et **AAAA** si IPv6) de `mondomai
 
 ## Mettre à jour le site
 
-Après une modification, augmente le numéro de version `?v=1.0.5` dans `index.html` (sur toutes les lignes `assets/...`) pour que les navigateurs rechargent les nouveaux fichiers, puis renvoie les fichiers modifiés.
+Après une modification, augmente le numéro de version `?v=1.1.0` dans `index.html` (sur toutes les lignes `assets/...`) pour que les navigateurs rechargent les nouveaux fichiers, puis renvoie les fichiers modifiés.
 
 ## Ajouter un outil
 
